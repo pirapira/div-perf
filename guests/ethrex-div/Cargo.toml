@@ -1,0 +1,22 @@
+[package]
+name = "ethrex-div-guest"
+version = "0.1.0"
+edition = "2021"
+
+# This ZisK guest exercises the unsigned 256-bit division algorithm that ethrex
+# uses for the EVM DIV opcode. ethrex's levm `OpDivHandler` operates on
+# `ethereum-types::U256`, which is `primitive-types::U256` (the Parity `uint`
+# crate's `construct_uint!` type). We depend on `primitive-types` directly at
+# the exact version pinned in submodules/ethrex/Cargo.lock.
+[dependencies]
+ziskos = { git = "https://github.com/0xPolygonHermez/zisk.git", tag = "v1.0.0-alpha" }
+primitive-types = "=0.12.2"
+
+[features]
+# See reth-div: identity loop body for measuring loop/black_box overhead.
+baseline = []
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,46 @@
+vector,impl,pure_steps,pure_cost,raw_per_div_steps,overhead_steps,correct,roi_steps_per_call,roi_fn
+full_256_by_256,evm-asm,209,19949,581,372,true,,
+full_256_by_256,reth,343,32745,373,30,true,325,<ruint::Uint<256  4>>::div_rem_by_ref
+full_256_by_256,ethrex,563,51793,593,30,true,148,__udivti3
+by_192,evm-asm,351,34589,723,372,true,,
+by_192,reth,408,39076,438,30,true,390,<ruint::Uint<256  4>>::div_rem_by_ref
+by_192,ethrex,970,92310,1000,30,true,210,__udivti3
+by_128,evm-asm,531,51977,903,372,true,,
+by_128,reth,327,33826,357,30,true,309,<ruint::Uint<256  4>>::div_rem_by_ref
+by_128,ethrex,1355,130307,1385,30,true,231,__udivti3
+by_64,evm-asm,634,62052,1006,372,true,,
+by_64,reth,248,25526,278,30,true,230,<ruint::Uint<256  4>>::div_rem_by_ref
+by_64,ethrex,946,96831,976,30,true,273,__udivti3
+div_by_one,evm-asm,701,68522,1073,372,true,,
+div_by_one,reth,270,26850,300,30,true,252,<ruint::Uint<256  4>>::div_rem_by_ref
+div_by_one,ethrex,559,51497,589,30,true,144,__udivti3
+div_by_zero,evm-asm,16,1625,388,372,true,,
+div_by_zero,reth,13,1174,43,30,true,3,memcmp
+div_by_zero,ethrex,9,700,39,30,true,212,write_output
+a_lt_b,evm-asm,274,22945,646,372,true,,
+a_lt_b,reth,96,8554,126,30,true,78,<ruint::Uint<256  4>>::div_rem_by_ref
+a_lt_b,ethrex,105,9669,135,30,true,212,write_output
+a_eq_b,evm-asm,209,19790,581,372,true,,
+a_eq_b,reth,360,33755,390,30,true,342,<ruint::Uint<256  4>>::div_rem_by_ref
+a_eq_b,ethrex,566,52260,596,30,true,148,__udivti3
+pow2_by_pow2,evm-asm,695,59028,1067,372,true,,
+pow2_by_pow2,reth,267,26658,297,30,true,249,<ruint::Uint<256  4>>::div_rem_by_ref
+pow2_by_pow2,ethrex,510,49446,540,30,true,127,__udivti3
+n2_carry,evm-asm,700,59255,1072,372,true,,
+n2_carry,reth,225,21592,255,30,true,207,<ruint::Uint<256  4>>::div_rem_by_ref
+n2_carry,ethrex,545,48056,575,30,true,138,__udivti3
+max_div_three,evm-asm,700,68454,1072,372,true,,
+max_div_three,reth,270,27065,300,30,true,252,<ruint::Uint<256  4>>::div_rem_by_ref
+max_div_three,ethrex,559,51737,589,30,true,144,__udivti3
+knuth_correction_1,evm-asm,304,28119,676,372,true,,
+knuth_correction_1,reth,390,37501,420,30,true,372,<ruint::Uint<256  4>>::div_rem_by_ref
+knuth_correction_1,ethrex,781,73104,811,30,true,274,__udivti3
+knuth_correction_2,evm-asm,259,24044,631,372,true,,
+knuth_correction_2,reth,378,35455,408,30,true,360,<ruint::Uint<256  4>>::div_rem_by_ref
+knuth_correction_2,ethrex,774,71582,804,30,true,274,__udivti3
+n4_dense,evm-asm,275,27015,647,372,true,,
+n4_dense,reth,378,37068,408,30,true,360,<ruint::Uint<256  4>>::div_rem_by_ref
+n4_dense,ethrex,771,73294,801,30,true,273,__udivti3
+denorm_path,evm-asm,268,24460,640,372,true,,
+denorm_path,reth,377,36472,407,30,true,359,<ruint::Uint<256  4>>::div_rem_by_ref
+denorm_path,ethrex,673,61271,703,30,true,173,__udivti3

@@ -1,0 +1,98 @@
+# Curated u256 / u256 unsigned-division benchmark vectors.
+#
+# Each entry: name, a (dividend), b (divisor), note.
+# Values are decimal, or hex with a `0x` prefix. EVM DIV semantics apply:
+# division by zero yields zero. The harness recomputes the expected quotient
+# with num-bigint and fails the run on any mismatch, so these are self-checking.
+#
+# Add a vector by appending another [[vector]] block.
+
+[[vector]]
+name = "full_256_by_256"
+note = "both operands full 4-limb width (n=4 path)"
+a = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+b = "0x8888888888888888777777777777777766666666666666665555555555555555"
+
+[[vector]]
+name = "by_192"
+note = "256-bit / ~192-bit divisor (3 significant limbs)"
+a = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+b = "0x0000000000000000fedcba9876543210112233445566778899aabbccddeeff00"
+
+[[vector]]
+name = "by_128"
+note = "256-bit / ~128-bit divisor (2 significant limbs)"
+a = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+b = "0x00000000000000000000000000000000fedcba98765432101122334455667788"
+
+[[vector]]
+name = "by_64"
+note = "256-bit / ~64-bit divisor (1 significant limb)"
+a = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+b = "0x000000000000000000000000000000000000000000000000fedcba9876543210"
+
+[[vector]]
+name = "div_by_one"
+note = "quotient = dividend"
+a = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+b = "1"
+
+[[vector]]
+name = "div_by_zero"
+note = "EVM semantics: x / 0 = 0"
+a = "42"
+b = "0"
+
+[[vector]]
+name = "a_lt_b"
+note = "dividend < divisor, quotient = 0"
+a = "1"
+b = "0x100000000000000000000000000000000000000000000000000"
+
+[[vector]]
+name = "a_eq_b"
+note = "dividend == divisor, quotient = 1"
+a = "0xdeadbeefcafebabe112233445566778899aabbccddeeff000102030405060708"
+b = "0xdeadbeefcafebabe112233445566778899aabbccddeeff000102030405060708"
+
+[[vector]]
+name = "pow2_by_pow2"
+note = "2^200 / 2^50 = 2^150"
+a = "0x100000000000000000000000000000000000000000000000000"
+b = "0x4000000000000"
+
+[[vector]]
+name = "n2_carry"
+note = "2^64 / 2 = 2^63 (carry across limbs)"
+a = "0x10000000000000000"
+b = "2"
+
+[[vector]]
+name = "max_div_three"
+note = "max / 3, many quotient-digit iterations"
+a = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+b = "3"
+
+[[vector]]
+name = "knuth_correction_1"
+note = "Knuth-D trial-quotient correction (v1 overshoot counterexample)"
+a = "0x8000000200000000000000000000000000000000000000000000000000000000"
+b = "0x000000000000000100000001ffffffff00000000000000000000000000000000"
+
+[[vector]]
+name = "knuth_correction_2"
+note = "Knuth-D trial-quotient correction (v1 overshoot counterexample)"
+a = "0xfffffffffffffffe000000000000000000000000000000000000000000000000"
+b = "0x0000000000000001fffffffffffffffe00000000000000000000000000000000"
+
+[[vector]]
+name = "n4_dense"
+note = "dense 4-limb / 4-limb, repeated D6 corrections"
+a = "0xfedcba98765432100f1e2d3c4b5a69788090a0b0c0d0e0f00011223344556677"
+b = "0x000000000000000300000000000000050000000000000007000000000000000b"
+
+[[vector]]
+name = "denorm_path"
+note = "high divisor bit clear, exercises normalize/denormalize shift"
+a = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+b = "0x0400000000000000000000000000000400000000000000000000000000000000"

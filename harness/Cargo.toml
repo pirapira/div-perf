@@ -1,0 +1,15 @@
+[package]
+name = "div-perf-harness"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "div-perf"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+num-bigint = "0.4"
+num-traits = "0.2"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"

@@ -1,0 +1,9 @@
+[submodule "submodules/evm-asm"]
+	path = submodules/evm-asm
+	url = https://github.com/Verified-zkEVM/evm-asm.git
+[submodule "submodules/reth"]
+	path = submodules/reth
+	url = https://github.com/paradigmxyz/reth.git
+[submodule "submodules/ethrex"]
+	path = submodules/ethrex
+	url = https://github.com/lambdaclass/ethrex.git

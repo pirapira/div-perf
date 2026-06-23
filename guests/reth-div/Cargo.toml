@@ -1,0 +1,25 @@
+[package]
+name = "reth-div-guest"
+version = "0.1.0"
+edition = "2021"
+
+# This ZisK guest exercises the unsigned 256-bit division algorithm that reth
+# uses for the EVM DIV opcode. reth's `U256` comes from `alloy-primitives`,
+# which is a thin wrapper over `ruint::Uint<256, 4>`; the actual division
+# (`checked_div`) lives in `ruint`. We depend on `ruint` directly at the exact
+# version pinned in submodules/reth/Cargo.lock so the measured algorithm is
+# byte-for-byte the one reth ships.
+[dependencies]
+ziskos = { git = "https://github.com/0xPolygonHermez/zisk.git", tag = "v1.0.0-alpha" }
+ruint = "=1.18.0"
+
+[features]
+# When enabled, the loop body skips the division and returns the dividend
+# unchanged. Used to measure the per-iteration loop/black_box overhead so it
+# can be subtracted from the division measurement.
+baseline = []
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
