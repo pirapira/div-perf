@@ -1,14 +1,14 @@
 //! div-perf benchmark harness.
 //!
 //! Measures the per-division RISC-V step / cost of unsigned u256 ÷ u256 division
-//! for three implementations (evm-asm v5, reth/ruint, ethrex/uint) under the
+//! for three implementations (evm-asm v6, reth/ruint, ethrex/uint) under the
 //! ZisK emulator, isolating the division from fixed runtime overhead:
 //!
 //!   * Rust guests (reth/ethrex): two-point differential over a loop count.
 //!     `marginal/iter = (STEPS(N2) − STEPS(N1)) / (N2 − N1)` cancels all
 //!     startup; subtracting the identical `baseline` build's marginal (loop +
 //!     black_box, no division) leaves the pure division cost.
-//!   * evm-asm: bare-metal single shot. `pure = STEPS(evm_div_v5_from_input) −
+//!   * evm-asm: bare-metal single shot. `pure = STEPS(evm_div_v6_from_input) −
 //!     STEPS(evm_add_from_input)`, the latter being an input-copy program with
 //!     the same prologue/epilogue, so the subtraction removes the fixed cost.
 //!
@@ -114,7 +114,7 @@ struct Impl {
 
 const IMPLS: [Impl; 3] = [
     Impl {
-        label: "evm-asm v5 (verified RV64)",
+        label: "evm-asm v6 (verified RV64)",
         short: "evm-asm",
     },
     Impl {
@@ -141,7 +141,7 @@ fn main() -> Result<()> {
     let reth_base = build.join("reth-base.elf");
     let ethrex_div = build.join("ethrex-div.elf");
     let ethrex_base = build.join("ethrex-base.elf");
-    let evm_div = genout.join("evm_div_v5_from_input.elf");
+    let evm_div = genout.join("evm_div_v6_from_input.elf");
     let evm_add = genout.join("evm_add_from_input.elf");
 
     for p in [&reth_div, &reth_base, &ethrex_div, &ethrex_base, &evm_div, &evm_add] {
@@ -246,12 +246,12 @@ fn write_report(path: &Path, rows: &[(vectors::Vector, BigUint, [Cell; 3])]) -> 
     s.push_str(&format!(
         "Measurement: Rust guests use a two-point differential (N1={N1}, N2={N2} loop \
          iterations) minus an identity-loop baseline; evm-asm uses the single-shot \
-         `evm_div_v5_from_input` ELF minus the `evm_add_from_input` input-copy baseline.\n\n",
+         `evm_div_v6_from_input` ELF minus the `evm_add_from_input` input-copy baseline.\n\n",
     ));
 
     // Headline steps table.
     s.push_str("## Pure division steps\n\n");
-    s.push_str("| Vector | Note | evm-asm v5 | reth (ruint) | ethrex (uint) |\n");
+    s.push_str("| Vector | Note | evm-asm v6 | reth (ruint) | ethrex (uint) |\n");
     s.push_str("|---|---|--:|--:|--:|\n");
     for (v, _q, cells) in rows {
         let fmt = |c: &Cell| {
@@ -273,7 +273,7 @@ fn write_report(path: &Path, rows: &[(vectors::Vector, BigUint, [Cell; 3])]) -> 
 
     // Cost table.
     s.push_str("\n## Pure division cost\n\n");
-    s.push_str("| Vector | evm-asm v5 | reth (ruint) | ethrex (uint) |\n");
+    s.push_str("| Vector | evm-asm v6 | reth (ruint) | ethrex (uint) |\n");
     s.push_str("|---|--:|--:|--:|\n");
     for (v, _q, cells) in rows {
         s.push_str(&format!(

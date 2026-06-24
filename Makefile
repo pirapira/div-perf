@@ -34,7 +34,7 @@ build-guests:
 # --- evm-asm: build the verified codegen, emit the two ELFs we measure ------
 build-evmasm:
 	cd $(EVMASM) && lake build codegen
-	cd $(EVMASM) && lake exe codegen --program evm_div_v5_from_input --halt linux93 -o gen-out/evm_div_v5_from_input
+	cd $(EVMASM) && lake exe codegen --program evm_div_v6_from_input --halt linux93 -o gen-out/evm_div_v6_from_input
 	cd $(EVMASM) && lake exe codegen --program evm_add_from_input   --halt linux93 -o gen-out/evm_add_from_input
 
 # --- run the benchmark (also gates correctness and writes results/) ---------

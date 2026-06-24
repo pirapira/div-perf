@@ -8,7 +8,7 @@
 //!
 //! Payloads differ only by target:
 //!   * Rust guests (reth/ethrex): `[iters u32 LE][a u256 LE][b u256 LE]`
-//!   * evm-asm `evm_div_v5_from_input`: `[a u256 LE][b u256 LE]` (no loop count)
+//!   * evm-asm `evm_div_v6_from_input`: `[a u256 LE][b u256 LE]` (no loop count)
 
 use num_bigint::BigUint;
 use num_traits::Zero;
